@@ -3,7 +3,7 @@ terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = ">= 3.80.0"
+      version = "~> 5.0"
     }
   }
 }
@@ -32,7 +32,9 @@ resource "azurerm_subnet" "sql" {
   virtual_network_name = azurerm_virtual_network.example.name
   address_prefixes     = ["10.0.1.0/24"]
 
-  service_endpoints = ["Microsoft.Sql"]
+  service_endpoint {
+    service = "Microsoft.Sql"
+  }
 }
 
 # Private DNS Zone
@@ -42,10 +44,9 @@ resource "azurerm_private_dns_zone" "sql" {
 }
 
 resource "azurerm_private_dns_zone_virtual_network_link" "sql" {
-  name                  = "sql-dns-link"
-  resource_group_name   = azurerm_resource_group.example.name
-  private_dns_zone_name = azurerm_private_dns_zone.sql.name
-  virtual_network_id    = azurerm_virtual_network.example.id
+  name                = "sql-dns-link"
+  private_dns_zone_id = azurerm_private_dns_zone.sql.id
+  virtual_network_id  = azurerm_virtual_network.example.id
 }
 
 # Log Analytics Workspace for Diagnostics
@@ -76,7 +77,9 @@ resource "azurerm_subnet" "sql_secondary" {
   virtual_network_name = azurerm_virtual_network.secondary.name
   address_prefixes     = ["10.1.1.0/24"]
 
-  service_endpoints = ["Microsoft.Sql"]
+  service_endpoint {
+    service = "Microsoft.Sql"
+  }
 }
 
 resource "azurerm_private_dns_zone" "sql_secondary" {
@@ -85,10 +88,9 @@ resource "azurerm_private_dns_zone" "sql_secondary" {
 }
 
 resource "azurerm_private_dns_zone_virtual_network_link" "sql_secondary" {
-  name                  = "sql-dns-link"
-  resource_group_name   = azurerm_resource_group.secondary.name
-  private_dns_zone_name = azurerm_private_dns_zone.sql_secondary.name
-  virtual_network_id    = azurerm_virtual_network.secondary.id
+  name                = "sql-dns-link"
+  private_dns_zone_id = azurerm_private_dns_zone.sql_secondary.id
+  virtual_network_id  = azurerm_virtual_network.secondary.id
 }
 
 # Primary SQL Database Module
@@ -397,8 +399,8 @@ output "failover_group_id" {
 
 output "private_endpoint_ids" {
   description = "The IDs of the created private endpoints"
-  value = merge(
-    module.sql_database_primary.private_endpoint_ids,
-    module.sql_database_secondary.private_endpoint_ids
-  )
+  value = {
+    primary   = module.sql_database_primary.private_endpoint_sql_server_id
+    secondary = module.sql_database_secondary.private_endpoint_sql_server_id
+  }
 }

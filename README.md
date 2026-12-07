@@ -4,7 +4,7 @@
 
 # azure-sql-database-module
 
-**Azure SQL Database Terraform module — parameterised, azurerm 4.x, CI-validated.**
+**Azure SQL Database Terraform module — parameterised, azurerm 5.x, CI-validated.**
 
 [![CI](https://github.com/AIRCLOUD-PL/azure-sql-database-module/actions/workflows/ci.yml/badge.svg)](https://github.com/AIRCLOUD-PL/azure-sql-database-module/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -30,7 +30,7 @@ Pin the module to a release tag:
 
 ```hcl
 module "sql_database" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-sql-database-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-sql-database-module.git?ref=v2.0.0"
 
   # required inputs
   environment         = "..."
@@ -45,7 +45,7 @@ All inputs and outputs are listed in the generated reference below ([Inputs](#in
 
 ```hcl
 module "sql_database" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-sql-database-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-sql-database-module.git?ref=v2.0.0"
 
   sql_server_name           = "sql-prod-westeurope-001"
   location                  = "East US"
@@ -72,7 +72,7 @@ module "sql_database" {
 
 ```hcl
 module "sql_database" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-sql-database-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-sql-database-module.git?ref=v2.0.0"
 
   sql_server_name           = "sql-prod-westeurope-001"
   location                  = "East US"
@@ -196,7 +196,7 @@ module "sql_database" {
 
 ```hcl
 module "sql_database_primary" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-sql-database-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-sql-database-module.git?ref=v2.0.0"
 
   sql_server_name           = "sql-prod-primary"
   location                  = "East US"
@@ -216,7 +216,7 @@ module "sql_database_primary" {
 }
 
 module "sql_database_secondary" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-sql-database-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-sql-database-module.git?ref=v2.0.0"
 
   sql_server_name           = "sql-prod-secondary"
   location                  = "West US"
@@ -335,15 +335,15 @@ MIT
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.5.0 |
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 4.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 5.0 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
-| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | 4.81.0 |
+| ---- | ------- |
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | 5.16.0 |
 
 ## Modules
 
@@ -352,7 +352,7 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [azurerm_management_lock.sql_databases](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/management_lock) | resource |
 | [azurerm_management_lock.sql_server](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/management_lock) | resource |
 | [azurerm_monitor_diagnostic_setting.sql_databases](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/monitor_diagnostic_setting) | resource |
@@ -376,7 +376,7 @@ No modules.
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_administrator_login"></a> [administrator\_login](#input\_administrator\_login) | Administrator login name | `string` | `null` | no |
 | <a name="input_administrator_login_password"></a> [administrator\_login\_password](#input\_administrator\_login\_password) | Administrator login password | `string` | `null` | no |
 | <a name="input_auditing_policy_log_monitoring_enabled"></a> [auditing\_policy\_log\_monitoring\_enabled](#input\_auditing\_policy\_log\_monitoring\_enabled) | Enable log monitoring for auditing | `bool` | `true` | no |
@@ -401,7 +401,7 @@ No modules.
 | <a name="input_location"></a> [location](#input\_location) | Azure region where resources will be created | `string` | n/a | yes |
 | <a name="input_lock_level"></a> [lock\_level](#input\_lock\_level) | Resource lock level: CanNotDelete or ReadOnly | `string` | `"CanNotDelete"` | no |
 | <a name="input_log_analytics_workspace_id"></a> [log\_analytics\_workspace\_id](#input\_log\_analytics\_workspace\_id) | Log Analytics workspace ID for diagnostic settings | `string` | `null` | no |
-| <a name="input_minimum_tls_version"></a> [minimum\_tls\_version](#input\_minimum\_tls\_version) | Minimum TLS version | `string` | `"1.2"` | no |
+| <a name="input_minimum_tls_version"></a> [minimum\_tls\_version](#input\_minimum\_tls\_version) | Minimum TLS version. Only 1.2 is accepted by azurerm >= 5.0 (Disabled, 1.0 and 1.1 are no longer valid provider values). | `string` | `"1.2"` | no |
 | <a name="input_naming_prefix"></a> [naming\_prefix](#input\_naming\_prefix) | Prefix for SQL Server naming | `string` | `"sql"` | no |
 | <a name="input_primary_user_assigned_identity_id"></a> [primary\_user\_assigned\_identity\_id](#input\_primary\_user\_assigned\_identity\_id) | Primary user assigned identity ID | `string` | `null` | no |
 | <a name="input_private_endpoints"></a> [private\_endpoints](#input\_private\_endpoints) | Private endpoint configurations | <pre>object({<br/>    sql_server = optional(object({<br/>      subnet_id            = string<br/>      private_dns_zone_ids = optional(list(string))<br/>    }))<br/>  })</pre> | `{}` | no |
@@ -424,7 +424,7 @@ No modules.
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_administrator_login"></a> [administrator\_login](#output\_administrator\_login) | Administrator login name |
 | <a name="output_database_ids"></a> [database\_ids](#output\_database\_ids) | Map of database names to database IDs |
 | <a name="output_databases"></a> [databases](#output\_databases) | Map of database names to database objects |

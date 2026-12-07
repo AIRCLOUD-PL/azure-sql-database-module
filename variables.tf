@@ -36,12 +36,12 @@ variable "sql_version" {
 }
 
 variable "minimum_tls_version" {
-  description = "Minimum TLS version"
+  description = "Minimum TLS version. Only 1.2 is accepted by azurerm >= 5.0 (Disabled, 1.0 and 1.1 are no longer valid provider values)."
   type        = string
   default     = "1.2"
   validation {
-    condition     = contains(["1.0", "1.1", "1.2"], var.minimum_tls_version)
-    error_message = "Minimum TLS version must be 1.0, 1.1, or 1.2."
+    condition     = contains(["1.2"], var.minimum_tls_version)
+    error_message = "Minimum TLS version must be 1.2 (azurerm >= 5.0 no longer accepts Disabled, 1.0 or 1.1)."
   }
 }
 

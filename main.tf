@@ -123,13 +123,13 @@ resource "azurerm_mssql_database" "databases" {
 resource "azurerm_mssql_server_security_alert_policy" "main" {
   count = var.enable_advanced_threat_protection ? 1 : 0
 
-  resource_group_name  = var.resource_group_name
-  server_name          = azurerm_mssql_server.main.name
-  state                = "Enabled"
-  email_account_admins = var.security_alert_policy_email_account_admins
-  email_addresses      = var.security_alert_policy_email_addresses
-  retention_days       = var.security_alert_policy_retention_days
-  disabled_alerts      = var.security_alert_policy_disabled_alerts
+  resource_group_name          = var.resource_group_name
+  server_name                  = azurerm_mssql_server.main.name
+  state                        = "Enabled"
+  email_account_admins_enabled = var.security_alert_policy_email_account_admins
+  email_addresses              = var.security_alert_policy_email_addresses
+  retention_days               = var.security_alert_policy_retention_days
+  disabled_alerts              = var.security_alert_policy_disabled_alerts
 }
 
 # Server Vulnerability Assessment
@@ -152,7 +152,7 @@ resource "azurerm_mssql_server_extended_auditing_policy" "main" {
   count = var.enable_extended_auditing_policy ? 1 : 0
 
   server_id                               = azurerm_mssql_server.main.id
-  storage_endpoint                        = var.auditing_policy_storage_endpoint
+  blob_storage_endpoint                   = var.auditing_policy_storage_endpoint
   storage_account_access_key              = var.auditing_policy_storage_account_access_key
   storage_account_access_key_is_secondary = var.auditing_policy_storage_account_access_key_is_secondary
   retention_in_days                       = var.auditing_policy_retention_in_days
@@ -174,11 +174,10 @@ resource "azurerm_monitor_diagnostic_setting" "sql_server" {
     }
   }
 
-  dynamic "metric" {
-    for_each = var.diagnostic_settings.metrics
+  dynamic "enabled_metric" {
+    for_each = [for m in var.diagnostic_settings.metrics : m if m.enabled]
     content {
-      category = metric.value.category
-      enabled  = metric.value.enabled
+      category = enabled_metric.value.category
     }
   }
 }
@@ -197,11 +196,10 @@ resource "azurerm_monitor_diagnostic_setting" "sql_databases" {
     }
   }
 
-  dynamic "metric" {
-    for_each = var.diagnostic_settings.metrics
+  dynamic "enabled_metric" {
+    for_each = [for m in var.diagnostic_settings.metrics : m if m.enabled]
     content {
-      category = metric.value.category
-      enabled  = metric.value.enabled
+      category = enabled_metric.value.category
     }
   }
 }
@@ -230,7 +228,7 @@ resource "azurerm_mssql_database_extended_auditing_policy" "databases" {
   for_each = var.enable_extended_auditing_policy ? var.databases : {}
 
   database_id                             = azurerm_mssql_database.databases[each.key].id
-  storage_endpoint                        = var.auditing_policy_storage_endpoint
+  blob_storage_endpoint                   = var.auditing_policy_storage_endpoint
   storage_account_access_key              = var.auditing_policy_storage_account_access_key
   storage_account_access_key_is_secondary = var.auditing_policy_storage_account_access_key_is_secondary
   retention_in_days                       = var.auditing_policy_retention_in_days
